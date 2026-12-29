@@ -120,10 +120,13 @@ This installs scripts into `~/bin` and a **Second Display** desktop icon.
   manager doesn't treat the force-enabled output as a real monitor and
   clamps popup placement to the nearest known monitor. Regular windows are
   unaffected.
-- **Wi-Fi latency is dominated by the decoder, not the network.** Measured
-  on a typical setup: network ~5 ms, decode 17–30 ms, end-to-end ~16 ms
-  median. A wired link would accelerate only the smallest part of the
-  pipeline.
+- **Latency note:** the receiver uses the software decoder (`avdec_h264`)
+  because it measured 2x faster than the VA-API hardware decoder on the test
+  hardware (decode median 8 ms vs 17 ms, p95 16 ms vs 25–32 ms) — the
+  hardware pipeline's buffering costs more than its speed saves at
+  1920x1200. Software decode costs some CPU on the receiver laptop.
+  The network itself is only ~5 ms of the pipeline; a wired link would
+  accelerate the smallest part.
 - Wayland compositors are out of scope for this fixpack.
 - X11/Cinnamon-specific: the wallpaper fix and the popup quirk are tied to
   how Cinnamon handles outputs. Other DEs may behave differently.

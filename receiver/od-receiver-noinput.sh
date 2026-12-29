@@ -10,4 +10,4 @@ pkill -f "od_input_[f]ilter" 2>/dev/null
 pkill -f "od-receiver --[l]isten" 2>/dev/null
 sleep 0.5
 nohup python3 "$HOME/od_input_filter_proxy.py" 9000 9100 > "$HOME/od-input-filter.log" 2>&1 &
-exec flatpak run app.opendisplay.Receiver --listen 127.0.0.1:9100 "$@"
+exec flatpak run app.opendisplay.Receiver --listen 127.0.0.1:9100 --decoder avdec_h264 "$@"
