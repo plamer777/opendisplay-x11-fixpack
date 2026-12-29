@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Second Display
+Comment=Extend desktop onto the receiver laptop (OpenDisplay)
+Exec=/home/plamer/bin/od-toggle.sh
+Icon=video-display
+Terminal=false
+Categories=Utility;

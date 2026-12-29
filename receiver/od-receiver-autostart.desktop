@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Second Display Receiver (autostart)
+Comment=Start the OpenDisplay receiver stack on login
+Exec=/home/plamer/od-receiver-noinput.sh
+Icon=app.opendisplay.Receiver
+Terminal=false
+X-GNOME-Autostart-enabled=true

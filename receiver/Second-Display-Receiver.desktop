@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Second Display Receiver
+Comment=Run this laptop as a second display (OpenDisplay)
+Exec=/home/plamer/od-receiver-toggle.sh
+Icon=app.opendisplay.Receiver
+Terminal=false
+Categories=Utility;
