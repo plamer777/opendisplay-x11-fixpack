@@ -29,7 +29,20 @@ if ! python3 -c "import gi" 2>/dev/null; then
 fi
 echo "[ok] python3-gi"
 
-# 4. desktop icon
+# 4. kernel-force helper (sudo, one time): the HDMI connector is force-enabled
+# at kernel level so it is a genuinely connected output — native wallpaper,
+# correct popup placement, and od-sender captures it without creating
+# anything (zombie virtual displays impossible by design). The helper is
+# allow-listed in sudoers so the launcher can use it without a password.
+if [ ! -f /usr/local/bin/od-force-hdmi ]; then
+    echo "Installing /usr/local/bin/od-force-hdmi + sudoers rule (asks your password once)"
+    sudo install -m 755 sender/od-force-hdmi /usr/local/bin/od-force-hdmi
+    echo "$USER ALL=(root) NOPASSWD: /usr/local/bin/od-force-hdmi" | sudo tee /etc/sudoers.d/od-force-hdmi >/dev/null
+    sudo chmod 440 /etc/sudoers.d/od-force-hdmi
+fi
+echo "[ok] kernel-force helper"
+
+# 5. desktop icon
 sed "s|/home/plamer|$HOME|g" sender/Second-Display.desktop > "$HOME/Desktop/Second-Display.desktop"
 chmod +x "$HOME/Desktop/Second-Display.desktop"
 echo "[ok] desktop icon: ~/Desktop/Second-Display.desktop"

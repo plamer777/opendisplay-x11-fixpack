@@ -1,0 +1,6 @@
+#!/bin/bash
+# Force-enable the HDMI-A-1 connector (allow-only helper for od-extend).
+# Install to /usr/local/bin/od-force-hdmi, see install-sender.sh.
+F=$(ls -d /sys/kernel/debug/dri/*/HDMI-A-1/force 2>/dev/null | head -1)
+[ -n "$F" ] && [ "$(cat "$F" 2>/dev/null)" != "on" ] && echo on > "$F"
+exit 0
