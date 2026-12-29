@@ -19,7 +19,7 @@ pkill -f "od-wallpaper-[f]ill" 2>/dev/null
 (
     for _ in $(seq 1 30); do
         sleep 1
-        if xrandr 2>/dev/null | grep -q "^[^ ]*disconnected [0-9]"; then
+        if xrandr 2>/dev/null | grep -q "disconnected [0-9]"; then
             DISPLAY=:0 python3 "$HOME/bin/od-wallpaper-fill.py" >/dev/null 2>&1 &
             break
         fi
